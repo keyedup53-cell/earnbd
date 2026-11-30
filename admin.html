@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EarnBD - Admin Panel</title>
-    <link href="[https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap)" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -328,7 +328,7 @@
         <button class="lock-btn" onclick="lockAdmin()">🔒 লক</button>
     </div>
 
-    <div id="toastMsg" class="toast-msg">সেভ হয়েছে!</div>
+    <div id="toastMsg" class="toast-msg">সেভ হয়েছে!</div>
 
     <div class="container">
 
@@ -349,19 +349,17 @@
                 <h2 id="totalMembersCount">0</h2>
             </div>
 
-            <!-- Firebase Realtime Database Sync -->
             <div class="card">
                 <div class="section-title">🔥 Firebase ডাটাবেজ সংযোগ ও দৈনিক ইনকাম সিঙ্ক</div>
-                <p class="help-note">রিফ্রেশ বা লগইন করার সাথে সাথে সব সদস্যের রাত ১২টার প্রাপ্য দৈনিক পণ্যের ইনকাম অটোমেটিক তাদের ব্যালেন্সে জমা হয়ে যাবে।</p>
+                <p class="help-note">রিফ্রেশ বা লগইন করার সাথে সাথে সব সদস্যের রাত ১২টার প্রাপ্য দৈনিক পণ্যের ইনকাম অটোমেটিক তাদের ব্যালেন্সে জমা হয়ে যাবে।</p>
                 <div class="form-group">
                     <label>Firebase Database URL</label>
-                    <input type="url" id="firebaseUrlInput" placeholder="[https://eranbd-e2e10-default-rtdb.firebaseio.com](https://eranbd-e2e10-default-rtdb.firebaseio.com)">
+                    <input type="url" id="firebaseUrlInput" placeholder="https://eranbd-e2e10-default-rtdb.firebaseio.com">
                 </div>
                 <button class="big-btn btn-save" onclick="saveFirebaseUrl()">✅ Firebase URL সেভ ও সিঙ্ক করুন</button>
                 <button class="big-btn btn-sync" onclick="syncFromFirebaseNow()">🔄 এখনই Firebase থেকে রিফ্রেশ ও দৈনিক ইনকাম জমা করুন</button>
             </div>
 
-            <!-- 1. Deposit Numbers -->
             <div class="card">
                 <div class="section-title">💳 ডিপোজিট নম্বর অ্যাড / পরিবর্তন</div>
                 <div class="form-group">
@@ -375,22 +373,20 @@
                 <button class="big-btn btn-save" onclick="savePaymentNumbers()">✅ ডিপোজিট নম্বর সেভ করুন</button>
             </div>
 
-            <!-- 2. Telegram Personal ID & Group -->
             <div class="card">
                 <div class="section-title">✈️ কাস্টমার সাপোর্ট (টেলিগ্রাম পারসোনাল ও গ্রুপ)</div>
-                <p class="help-note">শুধু টেলিগ্রাম ইউজারনেম (যেমন: <code>@username</code>) অথবা পুরো লিংক (<code>[https://t.me/username](https://t.me/username)</code>) দিলেই সব মোবাইলে অটোমেটিক টেলিগ্রামে নিয়ে যাবে।</p>
+                <p class="help-note">শুধু টেলিগ্রাম ইউজারনেম (যেমন: <code>@username</code>) অথবা পুরো লিংক (<code>https://t.me/username</code>) দিলেই সব মোবাইলে অটোমেটিক টেলিগ্রামে নিয়ে যাবে।</p>
                 <div class="form-group">
                     <label>টেলিগ্রাম পারসোনাল আইডি লিংক বা ইউজারনেম</label>
-                    <input type="text" id="tgPersonalInput" placeholder="যেমন: [https://t.me/username](https://t.me/username) বা @username">
+                    <input type="text" id="tgPersonalInput" placeholder="যেমন: https://t.me/username বা @username">
                 </div>
                 <div class="form-group">
                     <label>টেলিগ্রাম গ্রুপ লিংক</label>
-                    <input type="text" id="tgGroupInput" placeholder="যেমন: [https://t.me/yourgroup](https://t.me/yourgroup)">
+                    <input type="text" id="tgGroupInput" placeholder="যেমন: https://t.me/yourgroup">
                 </div>
                 <button class="big-btn btn-save" onclick="saveSupportLinks()">✅ সাপোর্ট লিংক সেভ করুন</button>
             </div>
 
-            <!-- 3. Give Bonus -->
             <div class="card">
                 <div class="section-title">🎁 সদস্যকে বোনাস দিন</div>
                 <div class="form-group">
@@ -410,19 +406,16 @@
                 <button class="big-btn btn-bonus" onclick="giveBonusToMember()">💰 বোনাস পাঠান</button>
             </div>
 
-            <!-- 4. Pending Deposits -->
             <div class="card">
                 <div class="section-title">📥 পেন্ডিং ডিপোজিট অনুমোদন / বাতিল</div>
                 <div id="pendingDepositsList"></div>
             </div>
 
-            <!-- 5. Pending Withdrawals -->
             <div class="card">
                 <div class="section-title">📤 পেন্ডিং উত্তোলন অনুমোদন / বাতিল</div>
                 <div id="pendingWithdrawsList"></div>
             </div>
 
-            <!-- 6. Add New Product -->
             <div class="card">
                 <div class="section-title">➕ নতুন পণ্য অ্যাড করুন</div>
                 <div class="form-group">
@@ -441,7 +434,7 @@
                 </div>
                 <div class="grid-2">
                     <div class="form-group">
-                        <label>মেয়াদ (দিন)</label>
+                        <label>মেয়াদ (দিন)</label>
                         <input type="number" id="newProdDays" placeholder="যেমন: 45">
                     </div>
                     <div class="form-group">
@@ -452,14 +445,12 @@
                 <button class="big-btn btn-add-prod" onclick="addNewProduct()">➕ নতুন পণ্য যোগ করুন</button>
             </div>
 
-            <!-- 7. Edit Existing Packages -->
             <div class="card">
                 <div class="section-title">📦 বিদ্যমান প্যাকেজ পরিবর্তন করুন</div>
                 <div id="packageEditorList"></div>
                 <button class="big-btn btn-save" onclick="saveAllPackages()">✅ সব প্যাকেজ সেভ করুন</button>
             </div>
 
-            <!-- 8. Members List -->
             <div class="card">
                 <div class="section-title">👥 সকল সদস্যের তালিকা</div>
                 <div id="membersListBox"></div>
@@ -471,7 +462,7 @@
 
     <script>
         const ADMIN_PIN = '1234';
-        const DEFAULT_FIREBASE_URL = '[https://eranbd-e2e10-default-rtdb.firebaseio.com](https://eranbd-e2e10-default-rtdb.firebaseio.com)';
+        const DEFAULT_FIREBASE_URL = 'https://eranbd-e2e10-default-rtdb.firebaseio.com';
 
         const defaultPaymentConfig = {
             bkashAgent: '01700-000001',
@@ -479,8 +470,8 @@
         };
 
         const defaultSupportConfig = {
-            personalUrl: '[https://t.me/](https://t.me/)',
-            groupUrl: '[https://t.me/](https://t.me/)'
+            personalUrl: 'https://t.me/',
+            groupUrl: 'https://t.me/'
         };
 
         const defaultPlans = [
@@ -489,15 +480,22 @@
             { id: 'gold', name: 'Gold Plan', price: 2500, dailyIncome: 350, days: 45, badge: '', icon: '👑', theme: 'plan-gold' }
         ];
 
+        function cleanUrlValue(raw) {
+            let val = (raw || '').trim();
+            const mdMatch = val.match(/\((https?:\/\/[^\s)]+)\)/);
+            if (mdMatch) val = mdMatch[1];
+            return val.replace(/\/+$/, '');
+        }
+
         function normalizeTelegramUrl(rawUrl) {
-            let val = (rawUrl || '').trim().replace(/\s+/g, '');
+            let val = cleanUrlValue(rawUrl).replace(/\s+/g, '');
             if (!val) return '';
             if (val.startsWith('http://')) {
                 val = 'https://' + val.slice(7);
             }
             if (!val.startsWith('https://')) {
                 val = val.replace(/^@+/, '').replace(/^t\.me\//i, '');
-                return val ? `[https://t.me/$](https://t.me/$){val}` : '';
+                return val ? `https://t.me/${val}` : '';
             }
             return val;
         }
@@ -518,8 +516,11 @@
         }
 
         function getFirebaseBaseUrl() {
-            const saved = (localStorage.getItem('earnbd_firebase_url') || DEFAULT_FIREBASE_URL).trim().replace(/\/+$/, '');
-            if (!saved || saved.includes('YOUR-PROJECT-ID')) return '';
+            let saved = cleanUrlValue(localStorage.getItem('earnbd_firebase_url'));
+            if (!saved || saved.includes('YOUR-PROJECT-ID')) {
+                saved = DEFAULT_FIREBASE_URL;
+            }
+            localStorage.setItem('earnbd_firebase_url', saved);
             return saved;
         }
 
@@ -575,16 +576,21 @@
         }
 
         async function saveFirebaseUrl() {
-            const url = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
-            if (!url || !url.startsWith('https://')) {
-                alert('সঠিক Firebase Database URL দিন (https:// দিয়ে শুরু)।');
-                return;
+            try {
+                const url = cleanUrlValue(document.getElementById('firebaseUrlInput').value);
+                if (!url || !url.startsWith('https://')) {
+                    alert('সঠিক Firebase Database URL দিন (https:// দিয়ে শুরু)।');
+                    return;
+                }
+                localStorage.setItem('earnbd_firebase_url', url);
+                document.getElementById('firebaseUrlInput').value = url;
+                await runMidnightIncomeForAllUsers();
+                await syncAllToFirebase();
+                refreshAdminAll();
+                showToast('Firebase URL সেভ ও সব সদস্যের ডাটা সিঙ্ক হয়েছে!');
+            } catch (e) {
+                alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
             }
-            localStorage.setItem('earnbd_firebase_url', url);
-            await runMidnightIncomeForAllUsers();
-            await syncAllToFirebase();
-            refreshAdminAll();
-            showToast('Firebase URL সেভ ও সব সদস্যের ডাটা সিঙ্ক হয়েছে!');
         }
 
         async function syncFromFirebaseNow() {
@@ -596,7 +602,7 @@
             try {
                 const res = await fetch(`${baseUrl}/earnbd.json?t=${Date.now()}`);
                 if (!res.ok) {
-                    alert('Firebase থেকে ডাটা আনা যায়নি। Database URL বা Rules চেক করুন।');
+                    alert(`Firebase থেকে ডাটা আনা যায়নি (Status: ${res.status})। Rules বা URL চেক করুন।`);
                     return;
                 }
                 const data = await res.json();
@@ -620,40 +626,37 @@
                 refreshAdminAll();
 
                 if (creditedUsers > 0) {
-                    showToast(`ডাটা রিফ্রেশ ও ${creditedUsers} জন সদস্যের দৈনিক ইনকাম জমা হয়েছে!`);
+                    showToast(`ডাটা রিফ্রেশ ও ${creditedUsers} জন সদস্যের দৈনিক ইনকাম জমা হয়েছে!`);
                 } else {
-                    showToast('সব মোবাইল থেকে আসা ডাটা আপডেট হয়েছে!');
+                    showToast('সব মোবাইল থেকে আসা ডাটা আপডেট হয়েছে!');
                 }
             } catch (e) {
-                alert('নেটওয়ার্ক সমস্যা হয়েছে।');
+                alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
             }
         }
 
         async function syncAllToFirebase() {
             const baseUrl = getFirebaseBaseUrl();
             if (!baseUrl) return;
-            try {
-                const db = getUsersDB();
-                const usersObj = {};
-                Object.values(db).forEach(u => {
-                    if (u && u.phone) usersObj[sanitizePhoneKey(u.phone)] = u;
-                });
+            const db = getUsersDB();
+            const usersObj = {};
+            Object.values(db).forEach(u => {
+                if (u && u.phone) usersObj[sanitizePhoneKey(u.phone)] = u;
+            });
 
-                const payload = {
-                    users: usersObj,
-                    paymentConfig: { ...defaultPaymentConfig, ...(JSON.parse(localStorage.getItem('earnbd_payment_config')) || {}) },
-                    supportConfig: { ...defaultSupportConfig, ...(JSON.parse(localStorage.getItem('earnbd_support_config')) || {}) },
-                    plansConfig: JSON.parse(localStorage.getItem('earnbd_plans_config')) || defaultPlans
-                };
+            const payload = {
+                users: usersObj,
+                paymentConfig: { ...defaultPaymentConfig, ...(JSON.parse(localStorage.getItem('earnbd_payment_config')) || {}) },
+                supportConfig: { ...defaultSupportConfig, ...(JSON.parse(localStorage.getItem('earnbd_support_config')) || {}) },
+                plansConfig: JSON.parse(localStorage.getItem('earnbd_plans_config')) || defaultPlans
+            };
 
-                await fetch(`${baseUrl}/earnbd.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-            } catch (e) {
-                // ignore network error
-            }
+            const res = await fetch(`${baseUrl}/earnbd.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
         }
 
         async function saveSingleUserToFirebase(user) {
@@ -711,8 +714,8 @@
             document.getElementById('nagadPersonalInput').value = payCfg.nagadPersonal || '';
 
             const supCfg = { ...defaultSupportConfig, ...(JSON.parse(localStorage.getItem('earnbd_support_config')) || {}) };
-            document.getElementById('tgPersonalInput').value = supCfg.personalUrl || '';
-            document.getElementById('tgGroupInput').value = supCfg.groupUrl || '';
+            document.getElementById('tgPersonalInput').value = cleanUrlValue(supCfg.personalUrl) || '';
+            document.getElementById('tgGroupInput').value = cleanUrlValue(supCfg.groupUrl) || '';
 
             const select = document.getElementById('bonusMemberSelect');
             const prevVal = select.value;
@@ -728,43 +731,53 @@
         }
 
         async function savePaymentNumbers() {
-            const cfg = {
-                bkashAgent: document.getElementById('bkashAgentInput').value.trim(),
-                nagadPersonal: document.getElementById('nagadPersonalInput').value.trim()
-            };
-            localStorage.setItem('earnbd_payment_config', JSON.stringify(cfg));
-            const baseUrl = getFirebaseBaseUrl();
-            if (baseUrl) {
-                await fetch(`${baseUrl}/earnbd/paymentConfig.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(cfg)
-                });
+            try {
+                const cfg = {
+                    bkashAgent: document.getElementById('bkashAgentInput').value.trim(),
+                    nagadPersonal: document.getElementById('nagadPersonalInput').value.trim()
+                };
+                localStorage.setItem('earnbd_payment_config', JSON.stringify(cfg));
+                const baseUrl = getFirebaseBaseUrl();
+                if (baseUrl) {
+                    const res = await fetch(`${baseUrl}/earnbd/paymentConfig.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(cfg)
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                }
+                showToast('ডিপোজিট নম্বর আপডেট হয়েছে!');
+            } catch (e) {
+                alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
             }
-            showToast('ডিপোজিট নম্বর আপডেট হয়েছে!');
         }
 
         async function saveSupportLinks() {
-            const normalizedPersonal = normalizeTelegramUrl(document.getElementById('tgPersonalInput').value) || '[https://t.me/](https://t.me/)';
-            const normalizedGroup = normalizeTelegramUrl(document.getElementById('tgGroupInput').value) || '[https://t.me/](https://t.me/)';
+            try {
+                const normalizedPersonal = normalizeTelegramUrl(document.getElementById('tgPersonalInput').value) || 'https://t.me/';
+                const normalizedGroup = normalizeTelegramUrl(document.getElementById('tgGroupInput').value) || 'https://t.me/';
 
-            document.getElementById('tgPersonalInput').value = normalizedPersonal;
-            document.getElementById('tgGroupInput').value = normalizedGroup;
+                document.getElementById('tgPersonalInput').value = normalizedPersonal;
+                document.getElementById('tgGroupInput').value = normalizedGroup;
 
-            const cfg = {
-                personalUrl: normalizedPersonal,
-                groupUrl: normalizedGroup
-            };
-            localStorage.setItem('earnbd_support_config', JSON.stringify(cfg));
-            const baseUrl = getFirebaseBaseUrl();
-            if (baseUrl) {
-                await fetch(`${baseUrl}/earnbd/supportConfig.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(cfg)
-                });
+                const cfg = {
+                    personalUrl: normalizedPersonal,
+                    groupUrl: normalizedGroup
+                };
+                localStorage.setItem('earnbd_support_config', JSON.stringify(cfg));
+                const baseUrl = getFirebaseBaseUrl();
+                if (baseUrl) {
+                    const res = await fetch(`${baseUrl}/earnbd/supportConfig.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(cfg)
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                }
+                showToast('টেলিগ্রাম সাপোর্ট লিংক সেভ ও সব মোবাইলে সিঙ্ক হয়েছে!');
+            } catch (e) {
+                alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
             }
-            showToast('টেলিগ্রাম সাপোর্ট লিংক সেভ ও সব মোবাইলে সিঙ্ক হয়েছে!');
         }
 
         function syncBonusPhoneField() {
@@ -775,26 +788,30 @@
         }
 
         async function giveBonusToMember() {
-            const phone = document.getElementById('bonusPhoneInput').value.trim();
-            const amount = parseFloat(document.getElementById('bonusAmountInput').value);
+            try {
+                const phone = document.getElementById('bonusPhoneInput').value.trim();
+                const amount = parseFloat(document.getElementById('bonusAmountInput').value);
 
-            if (!phone || !amount || amount <= 0) {
-                alert('সঠিক মোবাইল নম্বর এবং বোনাসের পরিমাণ দিন।');
-                return;
+                if (!phone || !amount || amount <= 0) {
+                    alert('সঠিক মোবাইল নম্বর এবং বোনাসের পরিমাণ দিন।');
+                    return;
+                }
+
+                const db = getUsersDB();
+                if (!db[phone]) {
+                    alert('এই মোবাইল নম্বরে কোনো সদস্য অ্যাকাউন্ট পাওয়া যায়নি।');
+                    return;
+                }
+
+                db[phone].balance = (parseFloat(db[phone].balance) || 0) + amount;
+                localStorage.setItem('earnbd_users_db', JSON.stringify(db));
+                await saveSingleUserToFirebase(db[phone]);
+                document.getElementById('bonusAmountInput').value = '';
+                refreshAdminAll();
+                showToast(`${db[phone].name}-কে ৳ ${amount} বোনাস দেওয়া হয়েছে!`);
+            } catch (e) {
+                alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
             }
-
-            const db = getUsersDB();
-            if (!db[phone]) {
-                alert('এই মোবাইল নম্বরে কোনো সদস্য অ্যাকাউন্ট পাওয়া যায়নি।');
-                return;
-            }
-
-            db[phone].balance = (parseFloat(db[phone].balance) || 0) + amount;
-            localStorage.setItem('earnbd_users_db', JSON.stringify(db));
-            await saveSingleUserToFirebase(db[phone]);
-            document.getElementById('bonusAmountInput').value = '';
-            refreshAdminAll();
-            showToast(`${db[phone].name}-কে ৳ ${amount} বোনাস দেওয়া হয়েছে!`);
         }
 
         function renderPendingDeposits(db) {
@@ -810,7 +827,7 @@
             });
 
             if (rows.length === 0) {
-                box.innerHTML = '<div class="empty-text">কোনো পেন্ডিং ডিপোজিট রিকোয়েস্ট নেই।</div>';
+                box.innerHTML = '<div class="empty-text">কোনো পেন্ডিং ডিপোজিট রিকোয়েস্ট নেই।</div>';
                 return;
             }
 
@@ -819,7 +836,7 @@
                     <h4>${user.name} (${user.phone})</h4>
                     <p><strong>মেথড:</strong> ${item.method} | <strong>পরিমাণ:</strong> ৳ ${item.amount}</p>
                     <p><strong>TrxID:</strong> ${item.trx}</p>
-                    <p><strong>সময়:</strong> ${item.time}</p>
+                    <p><strong>সময়:</strong> ${item.time}</p>
                     ${item.screenshot ? `<img src="${item.screenshot}" class="ss-preview" alt="Deposit Screenshot">` : ''}
                     <div class="req-actions">
                         <button class="btn-approve" onclick="handleDepositAction('${user.phone}', ${idx}, 'approve')">✅ অনুমোদন</button>
@@ -830,25 +847,29 @@
         }
 
         async function handleDepositAction(phone, index, action) {
-            const db = getUsersDB();
-            const user = db[phone];
-            if (!user || !user.depositHistory || !user.depositHistory[index]) return;
+            try {
+                const db = getUsersDB();
+                const user = db[phone];
+                if (!user || !user.depositHistory || !user.depositHistory[index]) return;
 
-            const item = user.depositHistory[index];
-            if (item.status !== 'Pending') return;
+                const item = user.depositHistory[index];
+                if (item.status !== 'Pending') return;
 
-            if (action === 'approve') {
-                item.status = 'Approved';
-                user.balance = (parseFloat(user.balance) || 0) + (parseFloat(item.amount) || 0);
-                showToast('ডিপোজিট অনুমোদিত ও ব্যালেন্স যুক্ত হয়েছে!');
-            } else {
-                item.status = 'Rejected';
-                showToast('ডিপোজিট বাতিল করা হয়েছে!');
+                if (action === 'approve') {
+                    item.status = 'Approved';
+                    user.balance = (parseFloat(user.balance) || 0) + (parseFloat(item.amount) || 0);
+                    showToast('ডিপোজিট অনুমোদিত ও ব্যালেন্স যুক্ত হয়েছে!');
+                } else {
+                    item.status = 'Rejected';
+                    showToast('ডিপোজিট বাতিল করা হয়েছে!');
+                }
+
+                localStorage.setItem('earnbd_users_db', JSON.stringify(db));
+                await saveSingleUserToFirebase(user);
+                refreshAdminAll();
+            } catch (e) {
+                alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
             }
-
-            localStorage.setItem('earnbd_users_db', JSON.stringify(db));
-            await saveSingleUserToFirebase(user);
-            refreshAdminAll();
         }
 
         function renderPendingWithdraws(db) {
@@ -864,7 +885,7 @@
             });
 
             if (rows.length === 0) {
-                box.innerHTML = '<div class="empty-text">কোনো পেন্ডিং উত্তোলন রিকোয়েস্ট নেই।</div>';
+                box.innerHTML = '<div class="empty-text">কোনো পেন্ডিং উত্তোলন রিকোয়েস্ট নেই।</div>';
                 return;
             }
 
@@ -873,7 +894,7 @@
                     <h4>${user.name} (${user.phone})</h4>
                     <p><strong>মেথড:</strong> ${item.method} | <strong>পরিমাণ:</strong> ৳ ${item.amount}</p>
                     <p><strong>${item.method} নম্বর:</strong> ${item.number}</p>
-                    <p><strong>সময়:</strong> ${item.time}</p>
+                    <p><strong>সময়:</strong> ${item.time}</p>
                     <div class="req-actions">
                         <button class="btn-approve" onclick="handleWithdrawAction('${user.phone}', ${idx}, 'approve')">✅ অনুমোদন</button>
                         <button class="btn-reject" onclick="handleWithdrawAction('${user.phone}', ${idx}, 'reject')">❌ বাতিল</button>
@@ -883,78 +904,91 @@
         }
 
         async function handleWithdrawAction(phone, index, action) {
-            const db = getUsersDB();
-            const user = db[phone];
-            if (!user || !user.withdrawHistory || !user.withdrawHistory[index]) return;
+            try {
+                const db = getUsersDB();
+                const user = db[phone];
+                if (!user || !user.withdrawHistory || !user.withdrawHistory[index]) return;
 
-            const item = user.withdrawHistory[index];
-            if (item.status !== 'Pending') return;
+                const item = user.withdrawHistory[index];
+                if (item.status !== 'Pending') return;
 
-            if (action === 'approve') {
-                item.status = 'Approved';
-                showToast('উত্তোলন অনুমোদিত হয়েছে!');
-            } else {
-                item.status = 'Rejected';
-                user.balance = (parseFloat(user.balance) || 0) + (parseFloat(item.amount) || 0);
-                showToast('উত্তোলন বাতিল করা হয়েছে ও টাকা ফেরত দেওয়া হয়েছে!');
+                if (action === 'approve') {
+                    item.status = 'Approved';
+                    showToast('উত্তোলন অনুমোদিত হয়েছে!');
+                } else {
+                    item.status = 'Rejected';
+                    user.balance = (parseFloat(user.balance) || 0) + (parseFloat(item.amount) || 0);
+                    showToast('উত্তোলন বাতিল করা হয়েছে ও টাকা ফেরত দেওয়া হয়েছে!');
+                }
+
+                localStorage.setItem('earnbd_users_db', JSON.stringify(db));
+                await saveSingleUserToFirebase(user);
+                refreshAdminAll();
+            } catch (e) {
+                alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
             }
-
-            localStorage.setItem('earnbd_users_db', JSON.stringify(db));
-            await saveSingleUserToFirebase(user);
-            refreshAdminAll();
         }
 
         async function syncPlansToFirebase(plans) {
             const baseUrl = getFirebaseBaseUrl();
             if (!baseUrl) return;
-            await fetch(`${baseUrl}/earnbd/plansConfig.json`, {
+            const res = await fetch(`${baseUrl}/earnbd/plansConfig.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(plans)
             });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
         }
 
         async function addNewProduct() {
-            const name = document.getElementById('newProdName').value.trim();
-            const price = parseFloat(document.getElementById('newProdPrice').value);
-            const dailyIncome = parseFloat(document.getElementById('newProdDaily').value);
-            const days = parseInt(document.getElementById('newProdDays').value, 10);
-            const icon = document.getElementById('newProdIcon').value.trim() || '🚀';
+            try {
+                const name = document.getElementById('newProdName').value.trim();
+                const price = parseFloat(document.getElementById('newProdPrice').value);
+                const dailyIncome = parseFloat(document.getElementById('newProdDaily').value);
+                const days = parseInt(document.getElementById('newProdDays').value, 10);
+                const icon = document.getElementById('newProdIcon').value.trim() || '🚀';
 
-            if (!name || !price || price <= 0 || !dailyIncome || dailyIncome < 0 || !days || days <= 0) {
-                alert('নতুন পণ্যের নাম, দাম, দৈনিক ইনকাম ও মেয়াদ সঠিকভাবে দিন।');
-                return;
+                if (!name || !price || price <= 0 || isNaN(dailyIncome) || dailyIncome < 0 || !days || days <= 0) {
+                    alert('নতুন পণ্যের নাম, দাম, দৈনিক ইনকাম ও মেয়াদ সঠিকভাবে দিন।');
+                    return;
+                }
+
+                const plans = JSON.parse(localStorage.getItem('earnbd_plans_config')) || defaultPlans;
+                plans.push({
+                    id: 'prod-' + Date.now(),
+                    name,
+                    price,
+                    dailyIncome,
+                    days,
+                    badge: 'NEW',
+                    icon,
+                    theme: 'plan-extra'
+                });
+
+                localStorage.setItem('earnbd_plans_config', JSON.stringify(plans));
+                document.getElementById('newProdName').value = '';
+                document.getElementById('newProdPrice').value = '';
+                document.getElementById('newProdDaily').value = '';
+                document.getElementById('newProdDays').value = '';
+                renderPackageEditors();
+                await syncPlansToFirebase(plans);
+                showToast('নতুন পণ্য সফলভাবে অ্যাড হয়েছে!');
+            } catch (e) {
+                alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
             }
-
-            const plans = JSON.parse(localStorage.getItem('earnbd_plans_config')) || defaultPlans;
-            plans.push({
-                id: 'prod-' + Date.now(),
-                name,
-                price,
-                dailyIncome,
-                days,
-                badge: 'NEW',
-                icon,
-                theme: 'plan-extra'
-            });
-
-            localStorage.setItem('earnbd_plans_config', JSON.stringify(plans));
-            document.getElementById('newProdName').value = '';
-            document.getElementById('newProdPrice').value = '';
-            document.getElementById('newProdDaily').value = '';
-            document.getElementById('newProdDays').value = '';
-            renderPackageEditors();
-            await syncPlansToFirebase(plans);
-            showToast('নতুন পণ্য সফলভাবে অ্যাড হয়েছে!');
         }
 
         async function deleteProduct(index) {
-            const plans = JSON.parse(localStorage.getItem('earnbd_plans_config')) || defaultPlans;
-            plans.splice(index, 1);
-            localStorage.setItem('earnbd_plans_config', JSON.stringify(plans));
-            renderPackageEditors();
-            await syncPlansToFirebase(plans);
-            showToast('পণ্যটি মুছে ফেলা হয়েছে!');
+            try {
+                const plans = JSON.parse(localStorage.getItem('earnbd_plans_config')) || defaultPlans;
+                plans.splice(index, 1);
+                localStorage.setItem('earnbd_plans_config', JSON.stringify(plans));
+                renderPackageEditors();
+                await syncPlansToFirebase(plans);
+                showToast('পণ্যটি মুছে ফেলা হয়েছে!');
+            } catch (e) {
+                alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
+            }
         }
 
         function renderPackageEditors() {
@@ -981,7 +1015,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>মেয়াদ (দিন)</label>
+                        <label>মেয়াদ (দিন)</label>
                         <input type="number" id="planDays_${i}" value="${p.days}">
                     </div>
                 </div>
@@ -989,19 +1023,23 @@
         }
 
         async function saveAllPackages() {
-            const currentPlans = JSON.parse(localStorage.getItem('earnbd_plans_config')) || defaultPlans;
-            const updated = currentPlans.map((p, i) => ({
-                ...p,
-                name: document.getElementById(`planName_${i}`).value.trim() || p.name,
-                price: Math.max(1, parseFloat(document.getElementById(`planPrice_${i}`).value) || p.price),
-                dailyIncome: Math.max(0, parseFloat(document.getElementById(`planDaily_${i}`).value) || p.dailyIncome),
-                days: Math.max(1, parseInt(document.getElementById(`planDays_${i}`).value, 10) || p.days)
-            }));
+            try {
+                const currentPlans = JSON.parse(localStorage.getItem('earnbd_plans_config')) || defaultPlans;
+                const updated = currentPlans.map((p, i) => ({
+                    ...p,
+                    name: document.getElementById(`planName_${i}`).value.trim() || p.name,
+                    price: Math.max(1, parseFloat(document.getElementById(`planPrice_${i}`).value) || p.price),
+                    dailyIncome: Math.max(0, parseFloat(document.getElementById(`planDaily_${i}`).value) || p.dailyIncome),
+                    days: Math.max(1, parseInt(document.getElementById(`planDays_${i}`).value, 10) || p.days)
+                }));
 
-            localStorage.setItem('earnbd_plans_config', JSON.stringify(updated));
-            renderPackageEditors();
-            await syncPlansToFirebase(updated);
-            showToast('সব প্যাকেজ পরিবর্তন সেভ হয়েছে!');
+                localStorage.setItem('earnbd_plans_config', JSON.stringify(updated));
+                renderPackageEditors();
+                await syncPlansToFirebase(updated);
+                showToast('সব প্যাকেজ পরিবর্তন সেভ হয়েছে!');
+            } catch (e) {
+                alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
+            }
         }
 
         function renderMembersList(users) {
