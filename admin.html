@@ -6,332 +6,55 @@
     <title>EarnBD - Admin Panel</title>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Hind Siliguri', sans-serif;
-        }
-
-        body {
-            background-color: #eef2f6;
-            color: #0f172a;
-            padding-bottom: 50px;
-        }
-
-        .header {
-            background: linear-gradient(90deg, #0f172a, #1e3a8a);
-            color: white;
-            padding: 16px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
-        }
-
-        .header h1 {
-            font-size: 21px;
-            font-weight: 700;
-        }
-
-        .lock-btn {
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 9px 16px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .container {
-            max-width: 520px;
-            margin: 0 auto;
-            padding: 16px;
-        }
-
-        .total-members-banner {
-            background: linear-gradient(135deg, #1d4ed8, #0284c7);
-            color: white;
-            border-radius: 18px;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 16px;
-            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
-        }
-
-        .total-members-banner span {
-            display: block;
-            font-size: 15px;
-            font-weight: 600;
-            opacity: 0.95;
-        }
-
-        .total-members-banner h2 {
-            font-size: 40px;
-            font-weight: 700;
-            margin-top: 4px;
-            line-height: 1.1;
-        }
-
-        .card {
-            background: white;
-            border-radius: 18px;
-            padding: 20px;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-            margin-bottom: 18px;
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #1e3a8a;
-            margin-bottom: 14px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .form-group {
-            margin-bottom: 14px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 15px;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 6px;
-        }
-
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 13px 14px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
-            font-size: 16px;
-            background: #f8fafc;
-            color: #0f172a;
-        }
-
-        .big-btn {
-            width: 100%;
-            border: none;
-            padding: 15px 18px;
-            border-radius: 14px;
-            font-size: 17px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 6px;
-            display: block;
-        }
-
-        .big-btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-save {
-            background: #1d4ed8;
-            color: white;
-        }
-
-        .btn-bonus {
-            background: #059669;
-            color: white;
-        }
-
-        .btn-add-prod {
-            background: #7c3aed;
-            color: white;
-        }
-
-        .btn-sync {
-            background: #0284c7;
-            color: white;
-        }
-
-        .plan-editor-box {
-            background: #f8fafc;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 14px;
-            padding: 14px;
-            margin-bottom: 14px;
-        }
-
-        .plan-editor-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .plan-editor-box h4 {
-            font-size: 16px;
-            font-weight: 700;
-            color: #0f172a;
-        }
-
-        .del-plan-btn {
-            background: #fee2e2;
-            color: #b91c1c;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .req-card {
-            background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 14px;
-            margin-bottom: 12px;
-        }
-
-        .req-card h4 {
-            font-size: 16px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 4px;
-        }
-
-        .req-card p {
-            font-size: 14px;
-            color: #475569;
-            margin-bottom: 3px;
-        }
-
-        .req-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 12px;
-        }
-
-        .btn-approve {
-            background: #16a34a;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 11px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-reject {
-            background: #dc2626;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 11px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .ss-preview {
-            width: 100%;
-            max-height: 200px;
-            object-fit: contain;
-            background: #e2e8f0;
-            border-radius: 10px;
-            margin-top: 8px;
-        }
-
-        .member-item {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 12px 14px;
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .member-item strong {
-            font-size: 15px;
-            display: block;
-        }
-
-        .member-item span {
-            font-size: 13px;
-            color: #64748b;
-        }
-
-        .member-bal {
-            background: #dbeafe;
-            color: #1d4ed8;
-            font-weight: 700;
-            padding: 6px 10px;
-            border-radius: 10px;
-            font-size: 14px;
-            white-space: nowrap;
-        }
-
-        .empty-text {
-            text-align: center;
-            color: #64748b;
-            padding: 18px;
-            font-size: 15px;
-        }
-
-        .toast-msg {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #0f172a;
-            color: white;
-            padding: 12px 22px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 700;
-            display: none;
-            z-index: 999;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-        }
-
-        .error-text {
-            color: #dc2626;
-            font-size: 14px;
-            font-weight: 700;
-            margin-top: 8px;
-            display: none;
-        }
-
-        .help-note {
-            font-size: 13px;
-            color: #475569;
-            margin-bottom: 12px;
-            line-height: 1.45;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+        body { background-color: #eef2f6; color: #0f172a; padding-bottom: 50px; }
+        .header { background: linear-gradient(90deg, #0f172a, #1e3a8a); color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 3px 12px rgba(0,0,0,0.15); }
+        .header h1 { font-size: 21px; font-weight: 700; }
+        .lock-btn { background: #ef4444; color: white; border: none; padding: 9px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .container { max-width: 520px; margin: 0 auto; padding: 16px; }
+        .total-members-banner { background: linear-gradient(135deg, #1d4ed8, #0284c7); color: white; border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 16px; box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22); }
+        .total-members-banner span { display: block; font-size: 15px; font-weight: 600; opacity: 0.95; }
+        .total-members-banner h2 { font-size: 40px; font-weight: 700; margin-top: 4px; line-height: 1.1; }
+        .card { background: white; border-radius: 18px; padding: 20px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); margin-bottom: 18px; }
+        .section-title { font-size: 18px; font-weight: 700; color: #1e3a8a; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 15px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+        .form-group input, .form-group select { width: 100%; padding: 13px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px; font-size: 16px; background: #f8fafc; color: #0f172a; }
+        .big-btn { width: 100%; border: none; padding: 15px 18px; border-radius: 14px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 6px; display: block; }
+        .big-btn:active { transform: scale(0.98); }
+        .btn-save { background: #1d4ed8; color: white; }
+        .btn-bonus { background: #059669; color: white; }
+        .btn-add-prod { background: #7c3aed; color: white; }
+        .btn-sync { background: #0284c7; color: white; }
+        .plan-editor-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+        .plan-editor-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .plan-editor-box h4 { font-size: 16px; font-weight: 700; color: #0f172a; }
+        .del-plan-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .req-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+        .req-card h4 { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+        .req-card p { font-size: 14px; color: #475569; margin-bottom: 3px; }
+        .req-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+        .btn-approve { background: #16a34a; color: white; border: none; padding: 12px; border-radius: 11px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .btn-reject { background: #dc2626; color: white; border: none; padding: 12px; border-radius: 11px; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .ss-preview { width: 100%; max-height: 200px; object-fit: contain; background: #e2e8f0; border-radius: 10px; margin-top: 8px; }
+        .member-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .member-item strong { font-size: 15px; display: block; }
+        .member-item span { font-size: 13px; color: #64748b; }
+        .member-bal { background: #dbeafe; color: #1d4ed8; font-weight: 700; padding: 6px 10px; border-radius: 10px; font-size: 14px; white-space: nowrap; }
+        .empty-text { text-align: center; color: #64748b; padding: 18px; font-size: 15px; }
+        .toast-msg { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: white; padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 700; display: none; z-index: 999; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+        .error-text { color: #dc2626; font-size: 14px; font-weight: 700; margin-top: 8px; display: none; }
+        .help-note { font-size: 13px; color: #475569; margin-bottom: 12px; line-height: 1.45; }
     </style>
 </head>
 <body>
-
     <div class="header">
         <h1>⚙️ EarnBD Admin Panel</h1>
         <button class="lock-btn" onclick="lockAdmin()">🔒 লক</button>
     </div>
-
     <div id="toastMsg" class="toast-msg">সেভ হয়েছে!</div>
-
     <div class="container">
-
         <div id="loginCard" class="card">
             <div class="section-title">অ্যাডমিন প্যানেলে প্রবেশ করুন</div>
             <div class="form-group">
@@ -343,7 +66,6 @@
         </div>
 
         <div id="adminPanel" style="display: none;">
-
             <div class="total-members-banner">
                 <span>মোট রেজিস্ট্রেশনকৃত সদস্য</span>
                 <h2 id="totalMembersCount">0</h2>
@@ -455,25 +177,14 @@
                 <div class="section-title">👥 সকল সদস্যের তালিকা</div>
                 <div id="membersListBox"></div>
             </div>
-
         </div>
-
     </div>
 
     <script>
         const ADMIN_PIN = '1234';
         const DEFAULT_FIREBASE_URL = 'https://eranbd-e2e10-default-rtdb.firebaseio.com';
-
-        const defaultPaymentConfig = {
-            bkashAgent: '01700-000001',
-            nagadPersonal: '01800-000002'
-        };
-
-        const defaultSupportConfig = {
-            personalUrl: 'https://t.me/',
-            groupUrl: 'https://t.me/'
-        };
-
+        const defaultPaymentConfig = { bkashAgent: '01700-000001', nagadPersonal: '01800-000002' };
+        const defaultSupportConfig = { personalUrl: 'https://t.me/', groupUrl: 'https://t.me/' };
         const defaultPlans = [
             { id: 'starter', name: 'Starter Plan', price: 670, dailyIncome: 85, days: 45, badge: 'POPULAR', icon: '🎁', theme: 'plan-starter' },
             { id: 'silver', name: 'Silver Plan', price: 1200, dailyIncome: 160, days: 45, badge: '', icon: '💎', theme: 'plan-silver' },
@@ -490,9 +201,7 @@
         function normalizeTelegramUrl(rawUrl) {
             let val = cleanUrlValue(rawUrl).replace(/\s+/g, '');
             if (!val) return '';
-            if (val.startsWith('http://')) {
-                val = 'https://' + val.slice(7);
-            }
+            if (val.startsWith('http://')) val = 'https://' + val.slice(7);
             if (!val.startsWith('https://')) {
                 val = val.replace(/^@+/, '').replace(/^t\.me\//i, '');
                 return val ? `https://t.me/${val}` : '';
@@ -517,15 +226,40 @@
 
         function getFirebaseBaseUrl() {
             let saved = cleanUrlValue(localStorage.getItem('earnbd_firebase_url'));
-            if (!saved || saved.includes('YOUR-PROJECT-ID')) {
-                saved = DEFAULT_FIREBASE_URL;
-            }
+            if (!saved || saved.includes('YOUR-PROJECT-ID')) saved = DEFAULT_FIREBASE_URL;
             localStorage.setItem('earnbd_firebase_url', saved);
             return saved;
         }
 
         function sanitizePhoneKey(phone) {
             return (phone || '').replace(/[^0-9a-zA-Z]/g, '');
+        }
+
+        function stripScreenshotsFromDB(db) {
+            const copy = JSON.parse(JSON.stringify(db || {}));
+            Object.values(copy).forEach(u => {
+                if (u && Array.isArray(u.depositHistory)) {
+                    u.depositHistory.forEach(item => {
+                        if (item && item.screenshot) delete item.screenshot;
+                    });
+                }
+            });
+            return copy;
+        }
+
+        function safeSaveUsersDB(db) {
+            try {
+                localStorage.setItem('earnbd_users_db', JSON.stringify(db));
+                return true;
+            } catch (err) {
+                try {
+                    const lightDB = stripScreenshotsFromDB(db);
+                    localStorage.setItem('earnbd_users_db', JSON.stringify(lightDB));
+                    return true;
+                } catch (err2) {
+                    return false;
+                }
+            }
         }
 
         async function runMidnightIncomeForAllUsers() {
@@ -535,9 +269,7 @@
 
             for (const phone of Object.keys(db)) {
                 const user = db[phone];
-                if (!user || !Array.isArray(user.myProducts) || user.myProducts.length === 0) {
-                    continue;
-                }
+                if (!user || !Array.isArray(user.myProducts) || user.myProducts.length === 0) continue;
 
                 let userChanged = false;
                 for (const prod of user.myProducts) {
@@ -546,15 +278,9 @@
                     const creditedDays = parseInt(prod.creditedDays, 10) || 0;
                     const lastCreditDate = prod.lastCreditDate || '';
                     const purchaseDateKey = prod.purchaseDateKey || '';
-
                     const boughtTodayWithoutCredit = (purchaseDateKey === todayKey && creditedDays === 0);
 
-                    if (
-                        daily > 0 &&
-                        creditedDays < maxDays &&
-                        lastCreditDate !== todayKey &&
-                        !boughtTodayWithoutCredit
-                    ) {
+                    if (daily > 0 && creditedDays < maxDays && lastCreditDate !== todayKey && !boughtTodayWithoutCredit) {
                         user.balance = (parseFloat(user.balance) || 0) + daily;
                         prod.creditedDays = creditedDays + 1;
                         prod.lastCreditDate = todayKey;
@@ -569,9 +295,7 @@
                 }
             }
 
-            if (updatedCount > 0) {
-                localStorage.setItem('earnbd_users_db', JSON.stringify(db));
-            }
+            if (updatedCount > 0) safeSaveUsersDB(db);
             return updatedCount;
         }
 
@@ -609,10 +333,8 @@
                 if (data) {
                     if (data.users) {
                         const merged = {};
-                        Object.values(data.users).forEach(u => {
-                            if (u && u.phone) merged[u.phone] = u;
-                        });
-                        localStorage.setItem('earnbd_users_db', JSON.stringify(merged));
+                        Object.values(data.users).forEach(u => { if (u && u.phone) merged[u.phone] = u; });
+                        safeSaveUsersDB(merged);
                     }
                     if (data.paymentConfig) localStorage.setItem('earnbd_payment_config', JSON.stringify(data.paymentConfig));
                     if (data.supportConfig) localStorage.setItem('earnbd_support_config', JSON.stringify(data.supportConfig));
@@ -621,10 +343,8 @@
                         localStorage.setItem('earnbd_plans_config', JSON.stringify(plansArr));
                     }
                 }
-
                 const creditedUsers = await runMidnightIncomeForAllUsers();
                 refreshAdminAll();
-
                 if (creditedUsers > 0) {
                     showToast(`ডাটা রিফ্রেশ ও ${creditedUsers} জন সদস্যের দৈনিক ইনকাম জমা হয়েছে!`);
                 } else {
@@ -640,17 +360,13 @@
             if (!baseUrl) return;
             const db = getUsersDB();
             const usersObj = {};
-            Object.values(db).forEach(u => {
-                if (u && u.phone) usersObj[sanitizePhoneKey(u.phone)] = u;
-            });
-
+            Object.values(db).forEach(u => { if (u && u.phone) usersObj[sanitizePhoneKey(u.phone)] = u; });
             const payload = {
                 users: usersObj,
                 paymentConfig: { ...defaultPaymentConfig, ...(JSON.parse(localStorage.getItem('earnbd_payment_config')) || {}) },
                 supportConfig: { ...defaultSupportConfig, ...(JSON.parse(localStorage.getItem('earnbd_support_config')) || {}) },
                 plansConfig: JSON.parse(localStorage.getItem('earnbd_plans_config')) || defaultPlans
             };
-
             const res = await fetch(`${baseUrl}/earnbd.json`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
@@ -668,9 +384,7 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(user)
                 });
-            } catch (e) {
-                // ignore
-            }
+            } catch (e) {}
         }
 
         async function unlockAdmin() {
@@ -706,30 +420,22 @@
             const db = getUsersDB();
             const users = Object.values(db);
             document.getElementById('totalMembersCount').innerText = users.length;
-
             document.getElementById('firebaseUrlInput').value = getFirebaseBaseUrl();
-
             const payCfg = { ...defaultPaymentConfig, ...(JSON.parse(localStorage.getItem('earnbd_payment_config')) || {}) };
             document.getElementById('bkashAgentInput').value = payCfg.bkashAgent || '';
             document.getElementById('nagadPersonalInput').value = payCfg.nagadPersonal || '';
-
             const supCfg = { ...defaultSupportConfig, ...(JSON.parse(localStorage.getItem('earnbd_support_config')) || {}) };
             document.getElementById('tgPersonalInput').value = cleanUrlValue(supCfg.personalUrl) || '';
             document.getElementById('tgGroupInput').value = cleanUrlValue(supCfg.groupUrl) || '';
-
             const select = document.getElementById('bonusMemberSelect');
             const prevVal = select.value;
-            select.innerHTML = '<option value="">-- সদস্য সিলেক্ট করুন --</option>' + users.map(u => `
-                <option value="${u.phone}">${u.name} (${u.phone}) — ৳ ${(parseFloat(u.balance) || 0).toFixed(2)}</option>
-            `).join('');
+            select.innerHTML = '<option value="">-- সদস্য সিলেক্ট করুন --</option>' + users.map(u => `<option value="${u.phone}">${u.name} (${u.phone}) — ৳ ${(parseFloat(u.balance) || 0).toFixed(2)}</option>`).join('');
             if (prevVal && db[prevVal]) select.value = prevVal;
-
             renderPackageEditors();
             renderPendingDeposits(db);
             renderPendingWithdraws(db);
             renderMembersList(users);
         }
-
         async function savePaymentNumbers() {
             try {
                 const cfg = {
@@ -756,14 +462,9 @@
             try {
                 const normalizedPersonal = normalizeTelegramUrl(document.getElementById('tgPersonalInput').value) || 'https://t.me/';
                 const normalizedGroup = normalizeTelegramUrl(document.getElementById('tgGroupInput').value) || 'https://t.me/';
-
                 document.getElementById('tgPersonalInput').value = normalizedPersonal;
                 document.getElementById('tgGroupInput').value = normalizedGroup;
-
-                const cfg = {
-                    personalUrl: normalizedPersonal,
-                    groupUrl: normalizedGroup
-                };
+                const cfg = { personalUrl: normalizedPersonal, groupUrl: normalizedGroup };
                 localStorage.setItem('earnbd_support_config', JSON.stringify(cfg));
                 const baseUrl = getFirebaseBaseUrl();
                 if (baseUrl) {
@@ -782,29 +483,24 @@
 
         function syncBonusPhoneField() {
             const sel = document.getElementById('bonusMemberSelect').value;
-            if (sel) {
-                document.getElementById('bonusPhoneInput').value = sel;
-            }
+            if (sel) document.getElementById('bonusPhoneInput').value = sel;
         }
 
         async function giveBonusToMember() {
             try {
                 const phone = document.getElementById('bonusPhoneInput').value.trim();
                 const amount = parseFloat(document.getElementById('bonusAmountInput').value);
-
                 if (!phone || !amount || amount <= 0) {
                     alert('সঠিক মোবাইল নম্বর এবং বোনাসের পরিমাণ দিন।');
                     return;
                 }
-
                 const db = getUsersDB();
                 if (!db[phone]) {
                     alert('এই মোবাইল নম্বরে কোনো সদস্য অ্যাকাউন্ট পাওয়া যায়নি।');
                     return;
                 }
-
                 db[phone].balance = (parseFloat(db[phone].balance) || 0) + amount;
-                localStorage.setItem('earnbd_users_db', JSON.stringify(db));
+                safeSaveUsersDB(db);
                 await saveSingleUserToFirebase(db[phone]);
                 document.getElementById('bonusAmountInput').value = '';
                 refreshAdminAll();
@@ -817,20 +513,15 @@
         function renderPendingDeposits(db) {
             const box = document.getElementById('pendingDepositsList');
             const rows = [];
-
             Object.values(db).forEach(u => {
                 (u.depositHistory || []).forEach((item, idx) => {
-                    if (item.status === 'Pending') {
-                        rows.push({ user: u, item, idx });
-                    }
+                    if (item.status === 'Pending') rows.push({ user: u, item, idx });
                 });
             });
-
             if (rows.length === 0) {
                 box.innerHTML = '<div class="empty-text">কোনো পেন্ডিং ডিপোজিট রিকোয়েস্ট নেই।</div>';
                 return;
             }
-
             box.innerHTML = rows.map(({ user, item, idx }) => `
                 <div class="req-card">
                     <h4>${user.name} (${user.phone})</h4>
@@ -851,10 +542,8 @@
                 const db = getUsersDB();
                 const user = db[phone];
                 if (!user || !user.depositHistory || !user.depositHistory[index]) return;
-
                 const item = user.depositHistory[index];
                 if (item.status !== 'Pending') return;
-
                 if (action === 'approve') {
                     item.status = 'Approved';
                     user.balance = (parseFloat(user.balance) || 0) + (parseFloat(item.amount) || 0);
@@ -863,8 +552,7 @@
                     item.status = 'Rejected';
                     showToast('ডিপোজিট বাতিল করা হয়েছে!');
                 }
-
-                localStorage.setItem('earnbd_users_db', JSON.stringify(db));
+                safeSaveUsersDB(db);
                 await saveSingleUserToFirebase(user);
                 refreshAdminAll();
             } catch (e) {
@@ -875,20 +563,15 @@
         function renderPendingWithdraws(db) {
             const box = document.getElementById('pendingWithdrawsList');
             const rows = [];
-
             Object.values(db).forEach(u => {
                 (u.withdrawHistory || []).forEach((item, idx) => {
-                    if (item.status === 'Pending') {
-                        rows.push({ user: u, item, idx });
-                    }
+                    if (item.status === 'Pending') rows.push({ user: u, item, idx });
                 });
             });
-
             if (rows.length === 0) {
                 box.innerHTML = '<div class="empty-text">কোনো পেন্ডিং উত্তোলন রিকোয়েস্ট নেই।</div>';
                 return;
             }
-
             box.innerHTML = rows.map(({ user, item, idx }) => `
                 <div class="req-card">
                     <h4>${user.name} (${user.phone})</h4>
@@ -908,10 +591,8 @@
                 const db = getUsersDB();
                 const user = db[phone];
                 if (!user || !user.withdrawHistory || !user.withdrawHistory[index]) return;
-
                 const item = user.withdrawHistory[index];
                 if (item.status !== 'Pending') return;
-
                 if (action === 'approve') {
                     item.status = 'Approved';
                     showToast('উত্তোলন অনুমোদিত হয়েছে!');
@@ -920,8 +601,7 @@
                     user.balance = (parseFloat(user.balance) || 0) + (parseFloat(item.amount) || 0);
                     showToast('উত্তোলন বাতিল করা হয়েছে ও টাকা ফেরত দেওয়া হয়েছে!');
                 }
-
-                localStorage.setItem('earnbd_users_db', JSON.stringify(db));
+                safeSaveUsersDB(db);
                 await saveSingleUserToFirebase(user);
                 refreshAdminAll();
             } catch (e) {
@@ -947,24 +627,12 @@
                 const dailyIncome = parseFloat(document.getElementById('newProdDaily').value);
                 const days = parseInt(document.getElementById('newProdDays').value, 10);
                 const icon = document.getElementById('newProdIcon').value.trim() || '🚀';
-
                 if (!name || !price || price <= 0 || isNaN(dailyIncome) || dailyIncome < 0 || !days || days <= 0) {
                     alert('নতুন পণ্যের নাম, দাম, দৈনিক ইনকাম ও মেয়াদ সঠিকভাবে দিন।');
                     return;
                 }
-
                 const plans = JSON.parse(localStorage.getItem('earnbd_plans_config')) || defaultPlans;
-                plans.push({
-                    id: 'prod-' + Date.now(),
-                    name,
-                    price,
-                    dailyIncome,
-                    days,
-                    badge: 'NEW',
-                    icon,
-                    theme: 'plan-extra'
-                });
-
+                plans.push({ id: 'prod-' + Date.now(), name, price, dailyIncome, days, badge: 'NEW', icon, theme: 'plan-extra' });
                 localStorage.setItem('earnbd_plans_config', JSON.stringify(plans));
                 document.getElementById('newProdName').value = '';
                 document.getElementById('newProdPrice').value = '';
@@ -1000,24 +668,12 @@
                         <h4>প্যাকেজ #${i + 1} (${p.icon || '🎁'})</h4>
                         <button type="button" class="del-plan-btn" onclick="deleteProduct(${i})">🗑️ মুছুন</button>
                     </div>
-                    <div class="form-group">
-                        <label>প্যাকেজের নাম</label>
-                        <input type="text" id="planName_${i}" value="${p.name}">
-                    </div>
+                    <div class="form-group"><label>প্যাকেজের নাম</label><input type="text" id="planName_${i}" value="${p.name}"></div>
                     <div class="grid-2">
-                        <div class="form-group">
-                            <label>দাম (৳)</label>
-                            <input type="number" id="planPrice_${i}" value="${p.price}">
-                        </div>
-                        <div class="form-group">
-                            <label>দৈনিক ইনকাম (৳)</label>
-                            <input type="number" id="planDaily_${i}" value="${p.dailyIncome}">
-                        </div>
+                        <div class="form-group"><label>দাম (৳)</label><input type="number" id="planPrice_${i}" value="${p.price}"></div>
+                        <div class="form-group"><label>দৈনিক ইনকাম (৳)</label><input type="number" id="planDaily_${i}" value="${p.dailyIncome}"></div>
                     </div>
-                    <div class="form-group">
-                        <label>মেয়াদ (দিন)</label>
-                        <input type="number" id="planDays_${i}" value="${p.days}">
-                    </div>
+                    <div class="form-group"><label>মেয়াদ (দিন)</label><input type="number" id="planDays_${i}" value="${p.days}"></div>
                 </div>
             `).join('');
         }
@@ -1032,7 +688,6 @@
                     dailyIncome: Math.max(0, parseFloat(document.getElementById(`planDaily_${i}`).value) || p.dailyIncome),
                     days: Math.max(1, parseInt(document.getElementById(`planDays_${i}`).value, 10) || p.days)
                 }));
-
                 localStorage.setItem('earnbd_plans_config', JSON.stringify(updated));
                 renderPackageEditors();
                 await syncPlansToFirebase(updated);
