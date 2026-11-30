@@ -191,6 +191,8 @@
             { id: 'gold', name: 'Gold Plan', price: 2500, dailyIncome: 350, days: 45, badge: '', icon: '👑', theme: 'plan-gold' }
         ];
 
+        window.earnbdLiveUsers = window.earnbdLiveUsers || {};
+
         function cleanUrlValue(raw) {
             let val = (raw || '').trim();
             const mdMatch = val.match(/\((https?:\/\/[^\s)]+)\)/);
@@ -227,7 +229,7 @@
         function getFirebaseBaseUrl() {
             let saved = cleanUrlValue(localStorage.getItem('earnbd_firebase_url'));
             if (!saved || saved.includes('YOUR-PROJECT-ID')) saved = DEFAULT_FIREBASE_URL;
-            localStorage.setItem('earnbd_firebase_url', saved);
+            try { localStorage.setItem('earnbd_firebase_url', saved); } catch (e) {}
             return saved;
         }
 
@@ -235,19 +237,37 @@
             return (phone || '').replace(/[^0-9a-zA-Z]/g, '');
         }
 
+        function getUsersDB() {
+            if (window.earnbdLiveUsers && Object.keys(window.earnbdLiveUsers).length > 0) {
+                return window.earnbdLiveUsers;
+            }
+            try {
+                return JSON.parse(localStorage.getItem('earnbd_users_db')) || {};
+            } catch (e) {
+                return {};
+            }
+        }
+
         function stripScreenshotsFromDB(db) {
-            const copy = JSON.parse(JSON.stringify(db || {}));
-            Object.values(copy).forEach(u => {
-                if (u && Array.isArray(u.depositHistory)) {
-                    u.depositHistory.forEach(item => {
-                        if (item && item.screenshot) delete item.screenshot;
+            const copy = {};
+            Object.keys(db || {}).forEach(phone => {
+                const u = db[phone];
+                if (!u) return;
+                const userCopy = { ...u };
+                if (Array.isArray(userCopy.depositHistory)) {
+                    userCopy.depositHistory = userCopy.depositHistory.map(item => {
+                        if (!item) return item;
+                        const { screenshot, ...rest } = item;
+                        return rest;
                     });
                 }
+                copy[phone] = userCopy;
             });
             return copy;
         }
 
         function safeSaveUsersDB(db) {
+            window.earnbdLiveUsers = db || {};
             try {
                 localStorage.setItem('earnbd_users_db', JSON.stringify(db));
                 return true;
@@ -257,6 +277,7 @@
                     localStorage.setItem('earnbd_users_db', JSON.stringify(lightDB));
                     return true;
                 } catch (err2) {
+                    try { localStorage.removeItem('earnbd_users_db'); } catch (err3) {}
                     return false;
                 }
             }
@@ -311,7 +332,7 @@
                 await runMidnightIncomeForAllUsers();
                 await syncAllToFirebase();
                 refreshAdminAll();
-                showToast('Firebase URL সেভ ও সব সদস্যের ডাটা সিঙ্ক হয়েছে!');
+                showToast('Firebase URL সেভ ও সিঙ্ক হয়েছে!');
             } catch (e) {
                 alert('নেটওয়ার্ক সমস্যা হয়েছে: ' + (e.message || e));
             }
@@ -334,6 +355,7 @@
                     if (data.users) {
                         const merged = {};
                         Object.values(data.users).forEach(u => { if (u && u.phone) merged[u.phone] = u; });
+                        window.earnbdLiveUsers = merged;
                         safeSaveUsersDB(merged);
                     }
                     if (data.paymentConfig) localStorage.setItem('earnbd_payment_config', JSON.stringify(data.paymentConfig));
@@ -378,13 +400,12 @@
         async function saveSingleUserToFirebase(user) {
             const baseUrl = getFirebaseBaseUrl();
             if (!baseUrl || !user || !user.phone) return;
-            try {
-                await fetch(`${baseUrl}/earnbd/users/${sanitizePhoneKey(user.phone)}.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(user)
-                });
-            } catch (e) {}
+            const res = await fetch(`${baseUrl}/earnbd/users/${sanitizePhoneKey(user.phone)}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(user)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
         }
 
         async function unlockAdmin() {
@@ -412,10 +433,6 @@
             document.getElementById('loginCard').style.display = 'block';
         }
 
-        function getUsersDB() {
-            return JSON.parse(localStorage.getItem('earnbd_users_db')) || {};
-        }
-
         function refreshAdminAll() {
             const db = getUsersDB();
             const users = Object.values(db);
@@ -436,6 +453,7 @@
             renderPendingWithdraws(db);
             renderMembersList(users);
         }
+
         async function savePaymentNumbers() {
             try {
                 const cfg = {
