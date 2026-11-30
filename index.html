@@ -1020,6 +1020,7 @@
     </div>
 
     <script>
+        // আপনার EranBD3 প্রজেক্টের সঠিক Realtime Database URL এখানে বসাবেন
         const DEFAULT_FIREBASE_URL = 'https://eranbd-e2e10-default-rtdb.firebaseio.com';
 
         const defaultPaymentConfig = {
@@ -1089,11 +1090,21 @@
             usersDB = JSON.parse(localStorage.getItem('earnbd_users_db')) || {};
         }
 
+        async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                return await fetch(url, { ...options, signal: controller.signal });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
         async function pullAllFromFirebase() {
             const baseUrl = getFirebaseBaseUrl();
             if (!baseUrl) return false;
             try {
-                const res = await fetch(`${baseUrl}/earnbd.json?t=${Date.now()}`);
+                const res = await fetchWithTimeout(`${baseUrl}/earnbd.json?t=${Date.now()}`, {}, 6000);
                 if (!res.ok) return false;
                 const data = await res.json();
                 if (!data) return true;
@@ -1133,11 +1144,11 @@
             if (!baseUrl) return false;
             try {
                 const key = sanitizePhoneKey(user.phone);
-                const res = await fetch(`${baseUrl}/earnbd/users/${key}.json`, {
+                const res = await fetchWithTimeout(`${baseUrl}/earnbd/users/${key}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(user)
-                });
+                }, 6000);
                 return res.ok;
             } catch (e) {
                 return false;
@@ -1191,7 +1202,7 @@
 
         function handleHeaderBrandClick() {
             if (currentUserPhone && usersDB[currentUserPhone]) {
-                showPage('homePage');
+                showPage('homePage', true);
             }
         }
 
@@ -1234,61 +1245,63 @@
         async function handleUserRegister(e) {
             e.preventDefault();
             const btn = document.getElementById('regSubmitBtn');
+            const defaultBtnText = 'রেজিস্ট্রেশন ও ৩০০ টাকা বোনাস নিন';
             btn.disabled = true;
             btn.innerText = 'অপেক্ষা করুন...';
 
-            reloadLocalConfigs();
-            await pullAllFromFirebase();
+            try {
+                reloadLocalConfigs();
+                await pullAllFromFirebase();
 
-            const name = document.getElementById('regName').value.trim();
-            const phone = document.getElementById('regPhone').value.trim();
-            const password = document.getElementById('regPassword').value;
-            const rawRefInput = document.getElementById('regRefCode').value.trim().toUpperCase();
+                const name = document.getElementById('regName').value.trim();
+                const phone = sanitizePhoneKey(document.getElementById('regPhone').value.trim());
+                const password = document.getElementById('regPassword').value;
+                const rawRefInput = document.getElementById('regRefCode').value.trim().toUpperCase();
 
-            if (!name || !phone || !password) {
+                if (!name || !phone || !password) {
+                    showCleanModal('সব তথ্য সঠিকভাবে পূরণ করুন।');
+                    return;
+                }
+                if (usersDB[phone]) {
+                    showCleanModal('এই মোবাইল নম্বর দিয়ে ইতিমধ্যে একাউন্ট আছে। অনুগ্রহ করে লগইন করুন।');
+                    switchAuthTab('login');
+                    document.getElementById('loginPhone').value = phone;
+                    return;
+                }
+
+                const urlParams = new URLSearchParams(window.location.search);
+                const urlRef = (urlParams.get('ref') || '').trim().toUpperCase();
+                const referrerCode = rawRefInput || urlRef || '';
+                const referrerUser = getUserByRefCode(referrerCode);
+
+                const newUser = {
+                    name,
+                    phone,
+                    password,
+                    refCode: generateUniqueRefCode(phone),
+                    referredBy: referrerUser ? referrerUser.refCode : referrerCode,
+                    appliedRef: referrerUser ? referrerUser.refCode : referrerCode,
+                    balance: 300.00,
+                    referCommission: 0.00,
+                    firstBuyDone: false,
+                    depositHistory: [],
+                    withdrawHistory: [],
+                    myProducts: []
+                };
+
+                await saveUserToFirebase(newUser);
+                currentUserPhone = phone;
+                localStorage.setItem('earnbd_current_user_phone', currentUserPhone);
+
+                document.getElementById('registerForm').reset();
+                await enterDashboard(true);
+                showCleanModal('অভিনন্দন! আপনার একাউন্টে ৩০০ টাকা বোনাস যুক্ত হয়েছে।');
+            } catch (err) {
+                showCleanModal('সমস্যা হয়েছে, আবার চেষ্টা করুন।');
+            } finally {
                 btn.disabled = false;
-                btn.innerText = 'রেজিস্ট্রেশন ও ৩০০ টাকা বোনাস নিন';
-                showCleanModal('সব তথ্য সঠিকভাবে পূরণ করুন।');
-                return;
+                btn.innerText = defaultBtnText;
             }
-            if (usersDB[phone]) {
-                btn.disabled = false;
-                btn.innerText = 'রেজিস্ট্রেশন ও ৩০০ টাকা বোনাস নিন';
-                showCleanModal('এই মোবাইল নম্বর দিয়ে ইতিমধ্যে একাউন্ট আছে। অনুগ্রহ করে লগইন করুন।');
-                switchAuthTab('login');
-                document.getElementById('loginPhone').value = phone;
-                return;
-            }
-
-            const urlParams = new URLSearchParams(window.location.search);
-            const urlRef = (urlParams.get('ref') || '').trim().toUpperCase();
-            const referrerCode = rawRefInput || urlRef || '';
-            const referrerUser = getUserByRefCode(referrerCode);
-
-            const newUser = {
-                name,
-                phone,
-                password,
-                refCode: generateUniqueRefCode(phone),
-                referredBy: referrerUser ? referrerUser.refCode : referrerCode,
-                appliedRef: referrerUser ? referrerUser.refCode : referrerCode,
-                balance: 300.00,
-                referCommission: 0.00,
-                firstBuyDone: false,
-                depositHistory: [],
-                withdrawHistory: [],
-                myProducts: []
-            };
-
-            await saveUserToFirebase(newUser);
-            currentUserPhone = phone;
-            localStorage.setItem('earnbd_current_user_phone', currentUserPhone);
-
-            btn.disabled = false;
-            btn.innerText = 'রেজিস্ট্রেশন ও ৩০০ টাকা বোনাস নিন';
-            document.getElementById('registerForm').reset();
-            await enterDashboard();
-            showCleanModal('অভিনন্দন! আপনার একাউন্টে ৩০০ টাকা বোনাস যুক্ত হয়েছে।');
         }
 
         async function handleUserLogin(e) {
@@ -1297,25 +1310,29 @@
             btn.disabled = true;
             btn.innerText = 'লগইন হচ্ছে...';
 
-            reloadLocalConfigs();
-            await pullAllFromFirebase();
+            try {
+                reloadLocalConfigs();
+                await pullAllFromFirebase();
 
-            const phone = document.getElementById('loginPhone').value.trim();
-            const password = document.getElementById('loginPassword').value;
+                const phone = sanitizePhoneKey(document.getElementById('loginPhone').value.trim());
+                const password = document.getElementById('loginPassword').value;
 
-            const user = usersDB[phone];
-            btn.disabled = false;
-            btn.innerText = 'লগইন করুন';
+                const user = usersDB[phone];
+                if (!user || user.password !== password) {
+                    showCleanModal('ভুল মোবাইল নম্বর বা পাসওয়ার্ড! আগে রেজিস্ট্রেশন করে থাকলে সঠিক তথ্য দিন।');
+                    return;
+                }
 
-            if (!user || user.password !== password) {
-                showCleanModal('ভুল মোবাইল নম্বর বা পাসওয়ার্ড! আগে রেজিস্ট্রেশন করে থাকলে সঠিক তথ্য দিন।');
-                return;
+                currentUserPhone = phone;
+                localStorage.setItem('earnbd_current_user_phone', currentUserPhone);
+                document.getElementById('loginForm').reset();
+                await enterDashboard(true);
+            } catch (err) {
+                showCleanModal('লগইন করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'লগইন করুন';
             }
-
-            currentUserPhone = phone;
-            localStorage.setItem('earnbd_current_user_phone', currentUserPhone);
-            document.getElementById('loginForm').reset();
-            await enterDashboard();
         }
 
         function logoutUser() {
@@ -1336,7 +1353,7 @@
         async function saveCurrentUser(user) {
             if (!user || !user.phone) return;
             await saveUserToFirebase(user);
-            await syncDashboardUI();
+            await syncDashboardUI(true);
         }
 
         function renderPlans() {
@@ -1387,7 +1404,7 @@
             window.open(targetUrl, '_blank', 'noopener,noreferrer');
         }
 
-        async function enterDashboard() {
+        async function enterDashboard(skipInitialPull = false) {
             let user = getCurrentUser();
             if (!user) return;
             await applyDailyProductIncome(user);
@@ -1395,24 +1412,27 @@
 
             document.getElementById('headerLogoutBtn').style.display = 'inline-block';
             document.getElementById('bottomNav').classList.add('visible');
-            await showPage('homePage');
-            await syncDashboardUI();
-
-            await pullAllFromFirebase();
-            user = getCurrentUser();
-            if (user) {
-                await applyDailyProductIncome(user);
-            }
-            await syncDashboardUI();
+            await showPage('homePage', true);
             updatePayNumber();
+
+            if (!skipInitialPull) {
+                await pullAllFromFirebase();
+                user = getCurrentUser();
+                if (user) {
+                    await applyDailyProductIncome(user);
+                }
+                await syncDashboardUI(true);
+            }
         }
 
-        async function syncDashboardUI() {
+        async function syncDashboardUI(skipDailyCheck = false) {
             let user = getCurrentUser();
             if (!user) return;
 
-            await applyDailyProductIncome(user);
-            user = getCurrentUser();
+            if (!skipDailyCheck) {
+                await applyDailyProductIncome(user);
+                user = getCurrentUser();
+            }
 
             renderPlans();
             renderSupportLinks();
@@ -1544,7 +1564,7 @@
             document.getElementById('withNumber').placeholder = `${method} নম্বর (017XXXXXXXX)`;
         }
 
-        async function showPage(pageId) {
+        async function showPage(pageId, skipPull = false) {
             if (!currentUserPhone || !usersDB[currentUserPhone]) {
                 pageId = 'authPage';
             }
@@ -1552,15 +1572,15 @@
             document.getElementById(pageId).classList.add('active');
             window.scrollTo(0, 0);
 
-            if (pageId !== 'authPage') {
+            if (pageId !== 'authPage' && !skipPull) {
                 await pullAllFromFirebase();
                 const u = getCurrentUser();
                 if (u) await applyDailyProductIncome(u);
             }
 
-            if (pageId === 'homePage') await syncDashboardUI();
+            if (pageId === 'homePage') await syncDashboardUI(true);
             if (pageId === 'depositPage') updatePayNumber();
-            if (pageId === 'withdrawPage') { await syncDashboardUI(); updateWithdrawPlaceholder(); }
+            if (pageId === 'withdrawPage') { await syncDashboardUI(true); updateWithdrawPlaceholder(); }
             if (pageId === 'referPage') syncReferralUI();
             if (pageId === 'depositHistoryPage') renderDepositHistory();
             if (pageId === 'withdrawHistoryPage') renderWithdrawHistory();
@@ -1626,7 +1646,7 @@
             document.getElementById('ssPreview').style.display = 'none';
             currentScreenshotBase64 = '';
 
-            await showPage('depositHistoryPage');
+            await showPage('depositHistoryPage', true);
             showCleanModal('আবেদন জমা হয়েছে অপেক্ষা করেন');
         }
 
@@ -1671,7 +1691,7 @@
             document.getElementById('withNumber').value = '';
             document.getElementById('withAmount').value = '';
 
-            await showPage('withdrawHistoryPage');
+            await showPage('withdrawHistoryPage', true);
             showCleanModal('উত্তোলন আবেদন জমা হয়েছে অপেক্ষা করেন');
         }
 
@@ -1714,7 +1734,7 @@
 
             if ((parseFloat(user.balance) || 0) < price) {
                 showCleanModal('আপনার ব্যালেন্স কম আছে। আগে ডিপোজিট করুন।');
-                await showPage('depositPage');
+                await showPage('depositPage', true);
                 return;
             }
 
@@ -1734,7 +1754,7 @@
             await distributeReferralCommissionsOnFirstBuy(user, price);
             await saveCurrentUser(user);
 
-            await showPage('myProductsPage');
+            await showPage('myProductsPage', true);
             showCleanModal(name + ' সফলভাবে কেনা হয়েছে!');
         }
 
@@ -1833,7 +1853,7 @@
             renderSupportLinks();
 
             if (currentUserPhone && usersDB[currentUserPhone]) {
-                await enterDashboard();
+                await enterDashboard(true);
             } else {
                 document.getElementById('authPage').classList.add('active');
             }
